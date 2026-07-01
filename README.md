@@ -149,6 +149,26 @@ restaurants" style personal assistants.
 
 ---
 
+## Troubleshooting: "I don't see the 🧠 button on the page"
+
+This is the #1 gotcha with dev-mode extensions:
+
+1. **Refresh the tab.** If ChatGPT/Claude/Gemini was already open in a tab
+   *before* you loaded or reloaded the extension, that tab won't have the
+   new code yet. Hit refresh (Ctrl+R / Cmd+R) on the tab — this fixes it
+   90% of the time.
+2. **Check you're on a supported page.** The button only appears on
+   `chatgpt.com`, `claude.ai`, or `gemini.google.com` — not on the new-tab
+   page or other sites.
+3. **Check the console.** Right-click the page → Inspect → Console tab.
+   You should see a line like `[AI Memory Bridge] content script loaded
+   on platform: chatgpt`. If you don't see that at all, the extension
+   didn't inject — go to `chrome://extensions`, find AI Memory Bridge,
+   and click the reload icon (↻), then refresh the page again.
+4. **Look for a purple pill, not a small icon.** The button is a purple
+   rounded pill labeled "🧠 Memory" in the bottom-right corner — it also
+   gently pulses for a few seconds when it first loads so it's easy to spot.
+
 ## Known limitations (being upfront)
 
 - Currently supports ChatGPT, Claude, and Gemini web apps only.
